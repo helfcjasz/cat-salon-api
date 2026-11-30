@@ -1,0 +1,14 @@
+input:
+  format: "csv"
+  file_path: "data/visits.csv"
+
+output:
+  format: "json"
+  file_path: "data/planned_visits.json"
+
+logging:
+  error_log_path: "data/errors.log"
+
+database:
+  expired_table: "expired_visits"
+  expired_json_path: "data/expired_visits.json"

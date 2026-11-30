@@ -1,0 +1,32 @@
+[
+    {
+        "cat_name": "Марсік",
+        "cat_breed": "британський короткошерстий",
+        "cat_weight": 4.8,
+        "is_aggressive": true,
+        "services": "Гігієнічна стрижка",
+        "service_date": "2026-12-05",
+        "service_time": "15:00",
+        "status": "planned"
+    },
+    {
+        "cat_name": "Сніжок",
+        "cat_breed": "перська",
+        "cat_weight": 4.2,
+        "is_aggressive": false,
+        "services": "Купання та сушіння",
+        "service_date": "2026-12-10",
+        "service_time": "11:00",
+        "status": "planned"
+    },
+    {
+        "cat_name": "Багіра",
+        "cat_breed": "бомбейська",
+        "cat_weight": 3.8,
+        "is_aggressive": false,
+        "services": "Масаж лапок",
+        "service_date": "2026-12-12",
+        "service_time": "14:00",
+        "status": "planned"
+    }
+]
