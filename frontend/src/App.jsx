@@ -76,7 +76,7 @@ function App() {
     <>{}
     <Header />
     
-    <div className="container">
+    <main className="container main">
       <About />
       <Info />
       {apiError && <p className="error">{apiError}</p>}
@@ -87,7 +87,7 @@ function App() {
         )}
       <VisitForm onAdd={addVisit} visits={visits}/>
       <Links />  
-    </div>
+    </main>
 
     <Footer />
 
