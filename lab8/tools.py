@@ -2,10 +2,29 @@ import json
 import requests
 from langchain_core.tools import tool
 from pathlib import Path
+from typing import Literal
+
 
 API_URL = "http://127.0.0.1:8000/api/items"
 WORK_HOURS = ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00"]
 MEMORY_FILE = Path(__file__).parent / "memory.json"
+
+ALLOWED_SERVICES = (
+    "Вичісування",
+    "Купання та сушіння",
+    "Догляд за кігтиками та вушками",
+    "Гігієнічна стрижка",
+    "Масаж лапок"
+)
+
+ServiceType = Literal[
+    "Вичісування",
+    "Купання та сушіння",
+    "Догляд за кігтиками та вушками",
+    "Гігієнічна стрижка",
+    "Масаж лапок"
+]
+
 
 def get_all_visits() -> list[dict]:
     responce = requests.get(API_URL, timeout=5)
@@ -26,8 +45,11 @@ def get_filtered_visits(date: str) -> str:
 
 
 @tool
-def create_visit(cat_name: str, cat_breed: str, cat_weight: float, is_aggressive: bool, service_type: str, service_date: str, service_time: str) -> str:
-    """Створює новий візит через POST /api/items."""
+def create_visit(cat_name: str, cat_breed: str, cat_weight: float, is_aggressive: bool, service_type: ServiceType, service_date: str, service_time: str) -> str:
+    """Створює новий візит через POST /api/items.
+    service_type має бути ТІЛЬКИ однією з українських назв:
+    'Вичісування', 'Купання та сушіння', 'Догляд за кігтиками та вушками', 'Гігієнічна стрижка'.
+    """
     payload = {
         "catName": cat_name,
         "catBreed": cat_breed,
@@ -37,6 +59,12 @@ def create_visit(cat_name: str, cat_breed: str, cat_weight: float, is_aggressive
         "catMass": cat_weight,
         "agr_confirmation": is_aggressive
     }
+
+    if service_type not in ALLOWED_SERVICES:
+        return (
+            f"Помилка: невідома послуга '{service_type}'. "
+            f"Дозволені: {', '.join(ALLOWED_SERVICES)}."
+        )
 
     responce = requests.post(API_URL, json=payload, timeout=5)
     if not responce.ok:
