@@ -11,7 +11,9 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode
 from langgraph.types import interrupt
+from pathlib import Path
 
+KNOWLEDGE_FILE = Path(__file__).parent / "knowledge.md"
 
 from lab8.guard import check_promt_inj
 from lab8.tools import ALL_TOOLS, get_all_visits
@@ -39,11 +41,14 @@ def check_input(state: AgentState)->dict:
 
 
 def load_visits(state: AgentState) -> dict:
+    knowledge = KNOWLEDGE_FILE.read_text(encoding="utf-8") if KNOWLEDGE_FILE.exists() else ""
     try:
-        context = json.dumps(get_all_visits(), ensure_ascii=False)
+        visits = json.dumps(get_all_visits(), ensure_ascii=False)
     except Exception as error:
-        context = f"помилка доступу: {error}"
-    return {"context": context}   
+        visits = f"помилка доступу: {error}"
+
+    context = f"База знань салону:\n{knowledge}\n\nАктуальні записи з бази:\n{visits}"
+    return {"context": context} 
 
 
 def req_to_llm(state: AgentState) -> dict:
