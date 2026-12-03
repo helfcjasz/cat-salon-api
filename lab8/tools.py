@@ -99,4 +99,28 @@ def cat_memory(cat_name: str, note: str = "") -> str:
     return data.get(key, f"Нотаток для {cat_name} немає.")
 
 
-ALL_TOOLS = [get_filtered_visits, create_visit, delete_visit, cat_memory]
+@tool
+def get_all_notes() -> str:
+    """Повертає всі збережені нотатки про котів із memory.json."""
+    if not MEMORY_FILE.exists():
+        return "Збережених нотаток немає."
+    with open(MEMORY_FILE, encoding="utf-8") as file:
+        data = json.load(file)
+    if not data:
+        return "Збережених нотаток немає."
+    return json.dumps(data, ensure_ascii=False)
+
+
+@tool
+def get_cat_visits(cat_name: str) -> str:
+    """Повертає всі візити конкретного кота за його ім'ям."""
+    target = cat_name.strip().lower()
+    visits = [
+        visit for visit in get_all_visits()
+        if visit.get("catName", "").strip().lower() == target
+    ]
+    if not visits:
+        return f"Візитів для кота '{cat_name}' не знайдено."
+    return json.dumps(visits, ensure_ascii=False)
+
+ALL_TOOLS = [get_filtered_visits, create_visit, delete_visit, cat_memory, get_all_notes, get_cat_visits]
